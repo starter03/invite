@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>이호영 · 조영현 식사 초대</title>
+
+  <meta property="og:title" content="이호영 · 조영현 식사 초대" />
+  <meta property="og:description" content="2026년 6월 13일 토요일 오후 12시 30분 · 일품진진수라 선릉점" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background: #f7f3ee;
+      color: #2d2d2d;
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    .mobile-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f8f4ef 0%, #f2e7d9 100%);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 32px 28px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.6), transparent 65%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.35), transparent 55%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      animation: fadeUp 1.3s ease;
+    }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      letter-spacing: 0.3em;
+      color: #9b8875;
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 3rem;
+      line-height: 1.55;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 24px;
+    }
+
+    .hero-date {
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 70px;
+    }
+
+    .scroll-down {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.85);
+      text-decoration: none;
+      color: #333;
+      font-size: 1.4rem;
+      animation: float 2s ease-in-out infinite;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .flower {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+      background: white;
+      animation: floating 12s linear infinite;
+    }
+
+    .flower:nth-child(1) {
+      width: 10px;
+      height: 10px;
+      left: 10%;
+      animation-duration: 10s;
+    }
+
+    .flower:nth-child(2) {
+      width: 18px;
+      height: 18px;
+      left: 30%;
+      animation-duration: 14s;
+    }
+
+    .flower:nth-child(3) {
+      width: 14px;
+      height: 14px;
+      left: 72%;
+      animation-duration: 11s;
+    }
+
+    .flower:nth-child(4) {
+      width: 22px;
+      height: 22px;
+      left: 88%;
+      animation-duration: 15s;
+    }
+
+    .section {
+      padding: 90px 26px;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 1s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.9rem;
+      text-align: center;
+      color: #222;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      color: #a28f7a;
+      margin-bottom: 44px;
+    }
+
+    .message-box,
+    .info-card,
+    .location-card,
+    .utility-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 30px;
+      padding: 40px 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .message-box {
+      text-align: center;
+      color: #555;
+      font-size: 1rem;
+      word-break: keep-all;
+    }
+
+    .info-card {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .info-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      color: #a18f7d;
+      margin-bottom: 14px;
+    }
+
+    .info-content {
+      font-size: 1.08rem;
+      color: #333;
+      font-weight: 500;
+      line-height: 1.8;
+    }
+
+    .countdown {
+      margin-top: 18px;
+      color: #8e7c69;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .utility-card {
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .utility-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: #a28f7a;
+      margin-bottom: 10px;
+    }
+
+    .utility-text {
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .location-card {
+      background: #ece3d8;
+      text-align: center;
+    }
+
+    .location-name {
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #222;
+    }
+
+    .location-address {
+      color: #555;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .map-button {
+      width: 100%;
+      display: inline-block;
+      text-decoration: none;
+      background: #262626;
+      color: white;
+      padding: 17px 20px;
+      border-radius: 999px;
+      font-weight: 500;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .map-button:active {
+      transform: scale(0.98);
+    }
+
+    .floating-map {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      height: 56px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      color: #222;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .footer {
+      padding: 30px 20px 90px;
+      text-align: center;
+      color: #777;
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .footer-name {
+      font-family: 'Noto Serif KR', serif;
+      color: #222;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes floating {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.16;
+      }
+      100% {
+        transform: translateY(-120px) translateX(20px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mobile-wrap">
+
+  <div class="flower"></div>
+  <div class="flower"></div>
+  <div class="flower"></div>
+  <div class="flower"></div>
+
+  <a
+    href="https://map.naver.com/p/entry/place/1149787788?c=11.72,0,0,0,dh"
+    target="_blank"
+    class="floating-map"
+  >
+    📍 길찾기
+  </a>
+
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-sub">INVITATION</div>
+
+      <div class="hero-title">
+        이호영<br />
+        &<br />
+        조영현
+      </div>
+
+      <div class="hero-date">
+        2026년 6월 13일 토요일<br />
+        오후 12시 30분
+      </div>
+
+      <a href="#invite" class="scroll-down">
+        ↓
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section fade-up" id="invite">
+    <div class="section-title">소중한 분들을 초대합니다</div>
+    <div class="section-sub">WITH GRATITUDE</div>
+
+    <div class="message-box">
+      저희 두 사람이 새로운 시작을 맞이하게 되었습니다.<br /><br />
+
+      결혼식을 대신하여 감사한 마음을 담아
+      가까운 분들과 편안한 식사 자리를 마련하였습니다.<br /><br />
+
+      함께해 주신 인연에 감사드리며,
+      따뜻한 축하와 웃음을 나누는 시간이 되기를 바랍니다.<br /><br />
+
+      바쁘시더라도 귀한 걸음으로 함께해 주시면
+      큰 기쁨으로 간직하겠습니다.
+    </div>
+
+    <div class="info-card fade-up">
+      <div class="info-label">DATE & TIME</div>
+
+      <div class="info-content">
+        2026년 6월 13일 토요일<br />
+        오후 12시 30분
+      </div>
+
+      <div class="countdown" id="countdown">
+        D-DAY
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-up">
+    <div class="section-title">식사 안내</div>
+    <div class="section-sub">DINING</div>
+
+    <div class="message-box">
+      정갈한 한정식 코스로 준비되어 있습니다.<br /><br />
+
+      편안한 자리에서
+      맛있는 식사와 함께 따뜻한 시간을
+      보내시길 바랍니다.
+    </div>
+  </section>
+
+  <section class="section fade-up">
+    <div class="section-title">안내</div>
+    <div class="section-sub">INFORMATION</div>
+
+    <div class="utility-grid">
+
+      <div class="utility-card">
+        <div class="utility-title">SUBWAY</div>
+        <div class="utility-text">
+          선릉역 도보 3분
+        </div>
+      </div>
+
+      <div class="utility-card">
+        <div class="utility-title">PARKING</div>
+        <div class="utility-text">
+          건물 내 주차 가능
+        </div>
+      </div>
+
+    </div>
+
+    <div class="message-box" style="margin-top:18px;">
+      별도의 예식 없이
+      감사한 마음을 담아 준비한 자리입니다.<br /><br />
+
+      편하게 오셔서 식사와 함께
+      즐거운 시간 보내시길 바랍니다.
+    </div>
+  </section>
+
+  <section class="section fade-up">
+    <div class="section-title">오시는 길</div>
+    <div class="section-sub">LOCATION</div>
+
+    <div class="location-card">
+
+      <div class="location-name">
+        일품진진수라 선릉점
+      </div>
+
+      <div class="location-address">
+        서울 강남구 테헤란로78길 16<br />
+        노벨빌딩 지하 1층
+      </div>
+
+      <a
+        href="https://map.naver.com/p/entry/place/1149787788?c=11.72,0,0,0,dh"
+        target="_blank"
+        class="map-button"
+      >
+        네이버 지도 보기
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer fade-up">
+    <div class="footer-name">
+      이호영 · 조영현
+    </div>
+
+    <div>
+      소중한 날 함께해 주셔서 감사합니다.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  document.querySelectorAll('.fade-up').forEach((el) => {
+    observer.observe(el);
+  });
+
+  const targetDate = new Date('2026-06-13T12:00:00');
+  const today = new Date();
+
+  const diff = targetDate - today;
+  const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+  const countdownEl = document.getElementById('countdown');
+
+  if (countdownEl) {
+    countdownEl.innerText = days > 0 ? `D-${days}` : 'TODAY';
+  }
+</script>
+
+</body>
+</html>
